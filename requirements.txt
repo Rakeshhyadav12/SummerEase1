@@ -1,0 +1,9 @@
+Django>=5.0.0
+djangorestframework
+pymupdf
+youtube-transcript-api
+google-generativeai
+deep-translator
+gTTS
+python-dotenv
+django-cors-headers

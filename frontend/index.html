@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SummerEase | AI Multilingual Summarizer</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS (via CDN for simplicity, configuring colors for modern dark mode) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0f5ff',
+                            100: '#e5edff',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            900: '#1e3a8a',
+                        },
+                        dark: {
+                            900: '#0f172a',
+                            800: '#1e293b',
+                            700: '#334155',
+                        }
+                    },
+                    animation: {
+                        'gradient-x': 'gradient-x 15s ease infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        'gradient-x': {
+                            '0%, 100%': {
+                                'background-size': '200% 200%',
+                                'background-position': 'left center'
+                            },
+                            '50%': {
+                                'background-size': '200% 200%',
+                                'background-position': 'right center'
+                            },
+                        },
+                        'float': {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-dark-900 text-gray-100 min-h-screen font-sans antialiased overflow-x-hidden selection:bg-brand-500 selection:text-white">
+    
+    <!-- Animated Background Elements -->
+    <div class="fixed inset-0 z-[-1] overflow-hidden pointer-events-none">
+        <div class="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] rounded-full bg-brand-600/20 blur-[120px] mix-blend-screen animate-pulse-slow"></div>
+        <div class="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] rounded-full bg-purple-600/20 blur-[120px] mix-blend-screen animate-pulse-slow" style="animation-delay: 1s;"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="w-full py-6 px-8 flex justify-between items-center glass-nav sticky top-0 z-50 transition-all duration-300">
+        <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-500 to-purple-600 shadow-lg shadow-brand-500/30 flex items-center justify-center animate-float" style="animation-duration: 4s;">
+                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+            </div>
+            <h1 class="text-2xl font-display font-bold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-gray-100 to-gray-400">SummerEase</h1>
+        </div>
+        <div class="flex gap-4">
+            <button id="themeToggle" class="p-2 rounded-full hover:bg-dark-800 transition-colors">
+                <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-4xl mx-auto px-6 py-12 flex flex-col gap-12">
+        
+        <!-- Hero Section -->
+        <section class="text-center space-y-6 reveal-on-scroll">
+            <h2 class="text-5xl md:text-6xl font-display font-extrabold leading-tight">
+                Extract <span class="bg-clip-text text-transparent bg-gradient-to-r from-brand-400 to-purple-500 animate-gradient-x">Insights</span> in Seconds
+            </h2>
+            <p class="text-xl text-gray-400 max-w-2xl mx-auto font-light">
+                Upload a PDF or paste a YouTube transcript. We'll summarize it, translate it, and convert it to audio instantly.
+            </p>
+        </section>
+
+        <!-- Input Section (Glassmorphism Card) -->
+        <section class="glass-card rounded-3xl p-8 shadow-2xl relative overflow-hidden reveal-on-scroll">
+            
+            <!-- Tabs -->
+            <div class="flex gap-2 mb-8 bg-dark-800/50 p-1.5 rounded-2xl w-fit mx-auto backdrop-blur-md border border-white/5">
+                <button id="tabPdf" class="tab-btn active px-6 py-2.5 rounded-xl font-medium text-sm transition-all duration-300 relative text-white">
+                    <span class="relative z-10 flex items-center gap-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
+                        PDF Document
+                    </span>
+                    <div class="tab-bg absolute inset-0 bg-brand-500 rounded-xl shadow-lg shadow-brand-500/30"></div>
+                </button>
+                <button id="tabYoutube" class="tab-btn px-6 py-2.5 rounded-xl font-medium text-sm transition-all duration-300 relative text-gray-400 hover:text-white">
+                    <span class="relative z-10 flex items-center gap-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        YouTube Link
+                    </span>
+                    <div class="tab-bg absolute inset-0 bg-brand-500 rounded-xl shadow-lg shadow-brand-500/30 opacity-0 scale-95"></div>
+                </button>
+            </div>
+
+            <form id="mainForm" class="space-y-6">
+                <!-- PDF Upload Zone -->
+                <div id="pdfZone" class="input-zone animate-fade-in relative group cursor-pointer">
+                    <input type="file" id="pdfFile" accept="application/pdf" class="absolute inset-0 w-full h-full opacity-0 z-10 cursor-pointer">
+                    <div class="border-2 border-dashed border-gray-600 group-hover:border-brand-500 group-hover:bg-brand-500/5 transition-all duration-300 rounded-2xl p-12 text-center h-64 flex flex-col items-center justify-center gap-4">
+                        <div class="w-16 h-16 rounded-full bg-dark-800 flex items-center justify-center group-hover:scale-110 transition-transform duration-300 shadow-xl">
+                            <svg class="w-8 h-8 text-brand-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path></svg>
+                        </div>
+                        <div>
+                            <p class="text-lg font-medium text-gray-200">Drag & Drop or click to upload</p>
+                            <p class="text-sm text-gray-500 mt-1" id="fileNameDisplay">Supported format: .pdf</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- YouTube Input Zone -->
+                <div id="youtubeZone" class="input-zone hidden animate-fade-in">
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                            <svg class="w-5 h-5 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"></path></svg>
+                        </div>
+                        <input type="url" id="youtubeUrl" placeholder="https://www.youtube.com/watch?v=..." class="w-full bg-dark-800/80 border border-gray-700/50 text-white rounded-2xl py-4 pl-12 pr-4 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent transition-all placeholder-gray-500">
+                    </div>
+                </div>
+
+                <!-- Options Row -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4 border-t border-white/10">
+                    <div class="space-y-2">
+                        <label class="text-sm font-medium text-gray-400 ml-1">Target Language</label>
+                        <select id="languageSelect" class="w-full bg-dark-800 border border-gray-700 text-gray-200 rounded-xl py-3 px-4 focus:outline-none focus:ring-2 focus:ring-brand-500 appearance-none bg-no-repeat bg-right transition-colors hover:bg-dark-700">
+                            <option value="en">English (Default)</option>
+                            <option value="kn">Kannada</option>
+                            <option value="hi">Hindi</option>
+                            <option value="te">Telugu</option>
+                        </select>
+                    </div>
+                    <div class="space-y-2">
+                        <label class="text-sm font-medium text-gray-400 ml-1">Delivery Email (Optional)</label>
+                        <input type="email" id="emailInput" placeholder="hello@example.com" class="w-full bg-dark-800 border border-gray-700 text-gray-200 rounded-xl py-3 px-4 focus:outline-none focus:ring-2 focus:ring-brand-500 transition-colors placeholder-gray-600">
+                    </div>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" id="submitBtn" class="w-full relative overflow-hidden group rounded-2xl py-4 font-bold text-lg text-white bg-dark-800 border border-brand-500/30 transition-all duration-300 hover:border-brand-500 hover:shadow-[0_0_40px_-10px_rgba(59,130,246,0.5)]">
+                    <div class="absolute inset-0 w-0 bg-gradient-to-r from-brand-600 to-purple-600 transition-all duration-500 ease-out group-hover:w-full"></div>
+                    <span class="relative z-10 flex items-center justify-center gap-2">
+                        <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                        <span>Generate Magic</span>
+                    </span>
+                </button>
+            </form>
+            
+            <!-- Loading Indicator -->
+            <div id="loadingOverlay" class="absolute inset-0 bg-dark-900/80 backdrop-blur-sm z-20 hidden flex-col items-center justify-center">
+                <div class="loading-spinner w-16 h-16 border-4 border-gray-700 border-t-brand-500 rounded-full animate-spin"></div>
+                <p id="statusText" class="mt-6 text-xl font-display font-medium text-brand-400 animate-pulse">Initializing processing pipeline...</p>
+            </div>
+            
+        </section>
+
+        <!-- Results Section (Initially Hidden) -->
+        <section id="resultsSection" class="hidden reveal-on-scroll">
+            <h3 class="text-2xl font-display font-bold mb-6 flex items-center gap-3">
+                <span class="w-8 h-8 rounded-full bg-brand-500/20 flex items-center justify-center text-brand-400">✨</span> 
+                Your Insights
+            </h3>
+            
+            <div class="glass-card rounded-3xl p-8 shadow-2xl space-y-8">
+                
+                <!-- Audio Player -->
+                <div id="audioContainer" class="hidden">
+                    <h4 class="text-sm font-bold text-gray-500 uppercase tracking-wider mb-3">Listen to Audio</h4>
+                    <div class="bg-dark-800/50 rounded-2xl p-4 border border-white/5 flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-full bg-brand-500 flex items-center justify-center shadow-lg shadow-brand-500/40">
+                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"></path></svg>
+                        </div>
+                        <audio id="audioPlayer" controls class="w-full h-10 outline-none"></audio>
+                    </div>
+                </div>
+
+                <!-- Text Summary -->
+                <div>
+                    <div class="flex items-center justify-between mb-3 border-b border-white/10 pb-3">
+                        <h4 class="text-sm font-bold text-gray-500 uppercase tracking-wider">Summary Document</h4>
+                        <button class="text-brand-400 hover:text-brand-300 text-sm font-medium transition-colors cursor-pointer inline-flex items-center gap-1" onclick="copyResult()">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                            Copy
+                        </button>
+                    </div>
+                    <div id="resultText" class="prose prose-invert prose-brand max-w-none text-gray-300 leading-relaxed font-sans mt-4">
+                        <!-- Result will be injected here -->
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
