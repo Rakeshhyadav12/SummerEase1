@@ -1,6 +1,5 @@
 import re
 from youtube_transcript_api import YouTubeTranscriptApi
-from youtube_transcript_api.formatters import TextFormatter
 
 def extract_video_id(url: str) -> str:
     """
@@ -15,17 +14,23 @@ def extract_video_id(url: str) -> str:
 def extract_transcript_from_youtube(url: str) -> str:
     """
     Extracts the English transcript of a YouTube video as clean text.
+    Falls back to any available transcript if English is not available.
     """
     video_id = extract_video_id(url)
     
     try:
-        # Fetch the transcript
-        api = YouTubeTranscriptApi()
-        transcript_data = api.list(video_id).find_transcript(['en']).fetch()
+        # Try to fetch English transcript first
+        try:
+            transcript_data = YouTubeTranscriptApi.get_transcript(video_id, languages=['en'])
+        except Exception:
+            # If English transcript is not available, get any available transcript
+            transcript_data = YouTubeTranscriptApi.get_transcript(video_id)
         
         # Format transcript into raw text
-        snippets = [snippet.text for snippet in transcript_data]
-        clean_text = " ".join(snippets).replace('\n', ' ').strip()
+        clean_text = " ".join([item['text'] for item in transcript_data]).strip()
+        
+        if not clean_text:
+            raise ValueError("No transcript content extracted from video")
         
         return clean_text
     except Exception as e:

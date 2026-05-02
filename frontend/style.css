@@ -1,29 +1,75 @@
-/* Custom Styles for WOW Effect */
+/* Custom Styles for SummerEase */
 
 :root {
-    --glass-bg: rgba(30, 41, 59, 0.4);
+    --glass-bg: rgba(15, 23, 42, 0.72);
     --glass-border: rgba(255, 255, 255, 0.08);
 }
 
-/* Glassmorphism Utilities */
+body {
+    min-height: 100vh;
+    background: #070b17;
+}
+
 .glass-nav {
-    background: rgba(15, 23, 42, 0.7);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    background: rgba(15, 23, 42, 0.82);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
     border-bottom: 1px solid var(--glass-border);
 }
 
 .glass-card {
     background: var(--glass-bg);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
     border: 1px solid var(--glass-border);
-    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.25);
+}
+
+.tab-btn {
+    position: relative;
+    z-index: 1;
+    transition: all 0.3s ease;
+}
+
+.tab-btn.active {
+    color: white !important;
+    background-color: rgba(30, 41, 59, 0.6) !important;
+    font-weight: 600;
+}
+
+.tab-btn:not(.active) {
+    color: #9ca3af;
+}
+
+.tab-btn:hover {
+    background-color: rgba(30, 41, 59, 0.4);
+}
+
+.loading-spinner {
+    border-top-color: #60a5fa;
+}
+
+input,
+select,
+textarea,
+button {
+    font: inherit;
+}
+
+.reveal-on-scroll {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeIn 0.7s ease-out forwards;
+}
+
+.visibility-visible {
+    opacity: 1;
+    transform: translateY(0);
 }
 
 /* Scrollbar Customization */
 ::-webkit-scrollbar {
-    width: 8px;
+    width: 10px;
 }
 
 ::-webkit-scrollbar-track {
@@ -31,17 +77,17 @@
 }
 
 ::-webkit-scrollbar-thumb {
-    background: #334155;
-    border-radius: 4px;
+    background: #475569;
+    border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-    background: #475569;
+    background: #64748b;
 }
 
-/* Custom Typography settings for Markdown */
+/* Markdown styling */
 .prose-brand strong {
-    color: #e2e8f0;
+    color: #f8fafc;
     font-weight: 700;
 }
 .prose-brand ul > li::before {
@@ -62,13 +108,12 @@
     to { opacity: 1; transform: translateY(0); }
 }
 
-/* Custom Audio Player */
 audio::-webkit-media-controls-panel {
-    background-color: #f8fafc;
+    background-color: #111827;
 }
 
 audio::-webkit-media-controls-play-button,
 audio::-webkit-media-controls-mute-button {
-    background-color: #e2e8f0;
+    background-color: #ffffff;
     border-radius: 50%;
 }
