@@ -15,7 +15,7 @@ from .services import (
 
 logger = logging.getLogger(__name__)
 
-def run_processing_pipeline(task_id, text, target_language, email):
+def run_processing_pipeline(task_id, text, target_language, email, base_url=""):
     task = ProcessTask.objects.get(id=task_id)
     try:
         if not text or len(text.strip()) == 0:
@@ -44,7 +44,7 @@ def run_processing_pipeline(task_id, text, target_language, email):
             task.save()
             logger.info(f"Task {task_id}: Sending email...")
             try:
-                send_n8n_webhook(translated_summary, audio_url, email)
+                send_n8n_webhook(translated_summary, audio_url, email, base_url)
             except Exception as e:
                 logger.warning(f"Task {task_id}: Email send failed: {str(e)}")
         
@@ -110,7 +110,8 @@ def upload_pdf(request):
             logger.warning(f"Could not clean up temp file: {str(e)}")
             
     # Start processing thread
-    thread = threading.Thread(target=run_processing_pipeline, args=(task.id, text, target_language, email))
+    base_url = request.build_absolute_uri('/')
+    thread = threading.Thread(target=run_processing_pipeline, args=(task.id, text, target_language, email, base_url))
     thread.daemon = False
     thread.start()
     
@@ -154,7 +155,8 @@ def process_youtube(request):
         return Response({'error': str(e), 'task_id': task.id}, status=500)
     
     # Start processing thread
-    thread = threading.Thread(target=run_processing_pipeline, args=(task.id, text, target_language, email))
+    base_url = request.build_absolute_uri('/')
+    thread = threading.Thread(target=run_processing_pipeline, args=(task.id, text, target_language, email, base_url))
     thread.daemon = False
     thread.start()
     
