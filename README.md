@@ -57,12 +57,13 @@ Steps to Use SummerEase
 1. Open the Website
 Launch the SummerEase web application in your browser.
 The home page displays options for PDF summarization and YouTube summarization.
+
 2. Choose the Content Source
 
 You can either:
-
 Upload a PDF document, or
 Paste a YouTube video link.
+
 3. Select Preferred Language
 
 Choose the language in which you want the summary:
@@ -71,6 +72,8 @@ English
 Kannada
 Hindi
 Telugu
+
+
 4. Enter Your Email Address
 
 Provide your email ID to receive the generated summary and audio file automatically.
@@ -78,6 +81,7 @@ Provide your email ID to receive the generated summary and audio file automatica
 5. Click "Create Summary"
 The system starts processing the uploaded document or YouTube video.
 Processing status messages are shown on the screen.
+
 6. Wait for Processing
 
 The system performs:
@@ -94,14 +98,18 @@ Translating
 Generating Audio
 Sending Email
 are displayed.
+
 7. View the Generated Summary
 The summarized content appears on the screen.
 The summary is displayed in the language selected by the user.
+
 8. Listen to the Audio Summary
 An audio player is provided.
 Users can play the generated MP3 summary directly from the website.
+
 9. Copy the Summary (Optional)
 Click the Copy Text button to copy the generated summary for future use.
+
 10. Check Your Email
 The system automatically sends the summary and audio file to the registered email address.
 Users can access the content later without revisiting the website.
