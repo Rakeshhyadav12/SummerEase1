@@ -7,6 +7,7 @@ class ProcessTask(models.Model):
     result_text = models.TextField(blank=True, null=True)
     audio_url = models.URLField(blank=True, null=True)
     error_message = models.TextField(blank=True, null=True)
+    evaluation_metrics = models.JSONField(blank=True, null=True)
     created_at = models.DateTimeField(auto_now_add=True)
     
     def __str__(self):

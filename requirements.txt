@@ -7,3 +7,9 @@ deep-translator
 gTTS
 python-dotenv
 django-cors-headers
+sentence-transformers
+scikit-learn
+nltk
+rouge-score
+bert-score
+torch
